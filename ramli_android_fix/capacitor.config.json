@@ -1,0 +1,8 @@
+{
+  "appId": "com.ramli.bugunkasa",
+  "appName": "RAMLI (BUGUN KASA)",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
