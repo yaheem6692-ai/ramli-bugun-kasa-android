@@ -1,14 +1,19 @@
-
-name: Build RAMLI Android APK
+name: Build RAMLI Android APK (correct app folder)
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths:
+      - "ramli_android_fix/**"
+      - ".github/workflows/main.yml"
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ramli_android_fix
 
     steps:
       - uses: actions/checkout@v4
@@ -16,41 +21,35 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "17"
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "20"
 
-      - name: Find project and build APK
+      - name: Install dependencies
+        run: npm install
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Copy app files into Android
+        run: npx cap sync android
+
+      - name: Build APK
         run: |
-          PROJECT=$(find . -type f -name package.json -not -path "*/node_modules/*" | head -n 1)
-
-          if [ -z "$PROJECT" ]; then
-            echo "package.json ba a samu ba"
-            exit 1
-          fi
-
-          APP_DIR=$(dirname "$PROJECT")
-          cd "$APP_DIR"
-
-          npm install
-
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-
-          npx cap sync android
-
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Prepare APK
+        run: |
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/output/RAMLI-BUGUN-KASA.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/output/RAMLI-BUGUN-KASA.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RAMLI-BUGUN-KASA-APK
+          name: RAMLI-BUGUN-KASA-APK-FIXED
           path: output/RAMLI-BUGUN-KASA.apk
+          if-no-files-found: error
