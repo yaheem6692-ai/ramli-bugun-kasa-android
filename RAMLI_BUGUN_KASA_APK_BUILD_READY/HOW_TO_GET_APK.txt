@@ -1,0 +1,21 @@
+RAMLI (BUGUN KASA) — BUILD APK WITHOUT CODING
+
+This ZIP is prepared to let GitHub build an Android APK in the cloud.
+It is a build project, not a compiled APK yet.
+
+HOW TO GET THE APK:
+1. Sign in to GitHub on your phone or computer and create a NEW repository.
+2. Upload all files and folders from this ZIP into the repository's main (main) branch.
+   Make sure the .github/workflows/build-apk.yml file is included. If using phone, GitHub website may be easier from a computer.
+3. Open the repository, tap Actions, then “Build RAMLI Android APK”.
+4. Tap “Run workflow” (if it did not start automatically after upload), select main, and confirm.
+5. Wait until the workflow finishes with a green check.
+6. Open the finished workflow run, scroll to Artifacts, and download “RAMLI-BUGUN-KASA-APK”.
+7. Extract the downloaded artifact ZIP. It contains app-debug.apk.
+8. Send app-debug.apk to your Android phone, tap it, and allow “Install unknown apps” if Android asks.
+
+If GitHub asks to enable Actions, enable them for this repository.
+App title: RAMLI (BUGUN KASA)
+Android package ID: com.ramlibugunkasa.app
+
+Note: This produces a test/debug APK for personal installation. Play Store publication later requires a signed release and usually an Android App Bundle (AAB).
