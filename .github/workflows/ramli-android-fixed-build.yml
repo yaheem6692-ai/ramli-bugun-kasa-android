@@ -41,6 +41,11 @@ jobs:
       - name: Copy the exact www app into Android
         run: npx cap sync android
 
+      - name: Install image conversion tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
       - name: Apply RAMLI launcher icon
         run: |
           convert icon.svg -resize 512x512 /tmp/ramli-icon.png
