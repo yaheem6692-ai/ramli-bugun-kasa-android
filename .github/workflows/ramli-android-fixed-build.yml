@@ -41,6 +41,25 @@ jobs:
       - name: Copy the exact www app into Android
         run: npx cap sync android
 
+      - name: Apply RAMLI launcher icon
+        run: |
+          convert icon.svg -resize 512x512 /tmp/ramli-icon.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          res = Path("android/app/src/main/res")
+          targets = []
+          for folder in res.glob("mipmap-*"):
+              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  target = folder / name
+                  if target.exists():
+                      shutil.copyfile("/tmp/ramli-icon.png", target)
+                      targets.append(str(target))
+          print("Updated launcher icon files:", targets)
+          if not targets:
+              raise SystemExit("No launcher icon PNG files were found")
+          PY
+
       - name: Build APK
         run: |
           cd android
